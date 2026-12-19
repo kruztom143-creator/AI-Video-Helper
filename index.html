@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Video Helper</title>
+<style>
+body {
+  font-family: Arial;
+  background: #f1f5f9;
+  text-align: center;
+  padding: 25px;
+}
+.container {
+  max-width: 500px;
+  margin: auto;
+  background: white;
+  padding: 25px;
+  border-radius: 15px;
+}
+textarea {
+  width: 95%;
+  height: 100px;
+  margin: 15px 0;
+}
+button {
+  background: #2563eb;
+  color: white;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 8px;
+}
+</style>
+</head>
+<body>
+<div class="container">
+<h1>AI Video Helper 🎬</h1>
+<p>Create ideas for YouTube and TikTok videos.</p>
+
+<textarea id="topic" placeholder="Enter your video topic..."></textarea>
+
+<br>
+<button onclick="generate()">Generate Ideas</button>
+
+<div id="result"></div>
+</div>
+
+<script>
+function generate() {
+  let topic = document.getElementById("topic").value;
+  if (!topic.trim()) {
+    alert("Please enter a topic!");
+    return;
+  }
+
+  document.getElementById("result").innerHTML =
+  "<h3>Video Ideas</h3>" +
+  "<p>1. The Ultimate Guide to " + topic + "</p>" +
+  "<p>2. 5 Amazing Facts About " + topic + "</p>" +
+  "<p>3. Things Nobody Tells You About " + topic + "</p>" +
+  "<h3>Hashtags</h3><p>#YouTube #TikTok #AI #"+topic.replace(/\s+/g,"")+"</p>";
+}
+</script>
+</body>
+</html>
