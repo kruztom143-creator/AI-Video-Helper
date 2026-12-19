@@ -47,32 +47,16 @@ button {
 
 <script>
 function generate() {
-  let topic = document.getElementById("topic").value;
-  if (!topic.trim()) {
-    alert("Please enter a topic!");
+async function generate() {
+  const topic = document.getElementById("topic").value.trim();
+  const result = document.getElementById("result");
+
+  if (!topic) {
+    alert("Enter a topic!");
     return;
   }
 
-  document.getElementById("result").innerHTML =
-  "<h3>Video Ideas</h3>" +
-  "<p>1. The Ultimate Guide to " + topic + "</p>" +
-  "<p>2. 5 Amazing Facts About " + topic + "</p>" +
-  "<p>3. Things Nobody Tells You About " + topic + "</p>" +
-  "<h3>Hashtags</h3><p>#YouTube #TikTok #AI #"+topic.replace(/\s+/g,"")+"</p>";
-}const form = document.querySelector("form");
-const input = form.querySelector("input, textarea");
-
-const result = document.createElement("div");
-result.style.cssText = "padding:15px;margin:15px 0;white-space:pre-wrap;background:#f1f1f1;border-radius:10px;";
-form.after(result);
-
-form.addEventListener("submit", async (e) => {
-  e.preventDefault();
-
-  const prompt = input.value.trim();
-  if (!prompt) return;
-
-  result.textContent = "AI жауап дайындап жатыр...";
+  result.innerText = "Gemini AI жауап дайындап жатыр...";
 
   try {
     const response = await fetch(
@@ -82,23 +66,27 @@ form.addEventListener("submit", async (e) => {
         headers: {
           "Content-Type": "application/json"
         },
-        body: JSON.stringify({ prompt })
+        body: JSON.stringify({
+          prompt: "Create 3 original and creative YouTube video ideas about: " + topic +
+          ". Include catchy titles, short descriptions and relevant hashtags. Answer in English."
+        })
       }
     );
 
     const data = await response.json();
 
-    if (data.error) throw new Error(data.error.message || "Қате шықты");
+    if (!response.ok) {
+      throw new Error(data.error?.message || "API error");
+    }
 
-    result.textContent =
-      data.candidates[0].content.parts
-        .map(part => part.text || "")
-        .join("\n");
+    result.innerText = data.candidates[0].content.parts
+      .map(p => p.text || "")
+      .join("\n");
 
   } catch (error) {
-    result.textContent = "Қате: " + error.message;
+    result.innerText = "Error: " + error.message;
   }
-});
+}
 </script>
 </body>
 </html>
