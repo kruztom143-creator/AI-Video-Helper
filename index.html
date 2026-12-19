@@ -59,7 +59,46 @@ function generate() {
   "<p>2. 5 Amazing Facts About " + topic + "</p>" +
   "<p>3. Things Nobody Tells You About " + topic + "</p>" +
   "<h3>Hashtags</h3><p>#YouTube #TikTok #AI #"+topic.replace(/\s+/g,"")+"</p>";
-}
+}const form = document.querySelector("form");
+const input = form.querySelector("input, textarea");
+
+const result = document.createElement("div");
+result.style.cssText = "padding:15px;margin:15px 0;white-space:pre-wrap;background:#f1f1f1;border-radius:10px;";
+form.after(result);
+
+form.addEventListener("submit", async (e) => {
+  e.preventDefault();
+
+  const prompt = input.value.trim();
+  if (!prompt) return;
+
+  result.textContent = "AI жауап дайындап жатыр...";
+
+  try {
+    const response = await fetch(
+      "https://ai-video-helper.kruztom143.workers.dev/",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({ prompt })
+      }
+    );
+
+    const data = await response.json();
+
+    if (data.error) throw new Error(data.error.message || "Қате шықты");
+
+    result.textContent =
+      data.candidates[0].content.parts
+        .map(part => part.text || "")
+        .join("\n");
+
+  } catch (error) {
+    result.textContent = "Қате: " + error.message;
+  }
+});
 </script>
 </body>
 </html>
